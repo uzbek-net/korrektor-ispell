@@ -13,18 +13,18 @@ jobs:
       - uses: actions/checkout@v3
 
       - name: Install spell checkers
-        run: sudo apt -y install hunspell ispell aspell wget aspell-fr aspell-uk
+        run: sudo apt -y install hunspell ispell aspell wget
 
-      - name: Install other dictionaries
+      - name: Install dictionaries
         run: |
+          # Install aspell dependencies
+          sudo apt -y install aspell-en aspell-fr aspell-uk
+          
           # Installing Bri'ish dictionary
           sudo wget -O en_GB.dic https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/en-GB/index.dic
           sudo wget -O en_GB.aff https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/en-GB/index.aff
           sudo mv en_GB.dic /usr/share/hunspell/
           sudo mv en_GB.aff /usr/share/hunspell/
-
-      - name: List all datasets
-        run: ls -la /usr/share/hunspell
 
       - name: Build
         run: cargo build --verbose
