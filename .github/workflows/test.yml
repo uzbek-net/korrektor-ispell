@@ -18,8 +18,8 @@ jobs:
       - name: Install other dictionaries
         run: |
           # Installing french dictionary
-          sudo wget -O fr_FR.dic https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/fr/index.dic
-          sudo wget -O fr_FR.aff https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/fr/index.aff
+          sudo wget -O fr.dic https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/fr/index.dic
+          sudo wget -O fr.aff https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/fr/index.aff
           sudo mv fr_FR.dic /usr/share/hunspell/
           sudo mv fr_FR.aff /usr/share/hunspell/
           
