@@ -12,6 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
+      - name: Install spell checkers
+        run: sudo apt -y install hunspell ispell aspell
+
       - name: Build
         run: cargo build --verbose
 
