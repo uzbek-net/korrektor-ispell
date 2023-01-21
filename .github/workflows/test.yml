@@ -20,8 +20,8 @@ jobs:
           # Installing french dictionary
           sudo wget -O fr.dic https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/fr/index.dic
           sudo wget -O fr.aff https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/fr/index.aff
-          sudo mv fr_FR.dic /usr/share/hunspell/
-          sudo mv fr_FR.aff /usr/share/hunspell/
+          sudo mv fr.dic /usr/share/hunspell/
+          sudo mv fr.aff /usr/share/hunspell/
           
           # Installing Bri'ish dictionary
           sudo wget -O en_GB.dic https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/en-GB/index.dic
