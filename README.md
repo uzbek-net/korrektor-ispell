@@ -10,7 +10,7 @@ Add this to your `Cargo.toml`
 
 ```toml
 [dependencies]
-ispell = "0.3"
+ispell = { git = "https://github.com/uzinfocom-org/rust-ispell", branch = "master" }
 ```
 
 Example
