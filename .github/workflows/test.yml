@@ -15,6 +15,9 @@ jobs:
       - name: Install spell checkers
         run: sudo apt -y install hunspell ispell aspell
 
+      - name: List all datasets
+        run: ls -la /usr/share/hunspell
+
       - name: Build
         run: cargo build --verbose
 
