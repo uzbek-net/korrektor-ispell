@@ -3,10 +3,10 @@
 // this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 use std::error;
-use std::result;
 use std::fmt;
-use std::string::FromUtf8Error;
 use std::io;
+use std::result;
+use std::string::FromUtf8Error;
 
 /// Internal ErrorType
 #[derive(Debug, PartialEq)]
@@ -26,7 +26,7 @@ pub type Result<T> = result::Result<T, Error>;
 /// Error type returned by methods of this library
 pub struct Error {
     msg: String,
-    variant: ErrorType
+    variant: ErrorType,
 }
 
 impl Error {
@@ -44,7 +44,7 @@ impl Error {
     pub fn process<S: Into<String>>(msg: S) -> Error {
         Error {
             msg: msg.into(),
-            variant: ErrorType::Process
+            variant: ErrorType::Process,
         }
     }
 

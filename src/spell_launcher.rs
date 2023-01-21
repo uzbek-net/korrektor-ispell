@@ -5,8 +5,8 @@
 use std::process::Command;
 use std::process::Stdio;
 
+use crate::error::{Error, Result};
 use crate::spell_checker::SpellChecker;
-use crate::error::{Result, Error};
 
 /// Spell Launcher wizard (ah, ah). A builder for `SpellChecker`.
 ///
@@ -25,7 +25,7 @@ use crate::error::{Result, Error};
 /// ```
 ///
 /// * Launches `aspell` with french (France) language:
-/// 
+///
 /// ```
 /// use ispell::SpellLauncher;
 /// let checker = SpellLauncher::new()
@@ -91,7 +91,6 @@ impl SpellLauncher {
         self
     }
 
-    
     /// Sets the timeout when checking ispell
     ///
     /// If the spawned process takes longer than this timeout to answer to a query,
@@ -103,7 +102,7 @@ impl SpellLauncher {
         self.timeout = timeout;
         self
     }
-    
+
     /// Set the name of the command to run
     ///
     /// By default, it inferred from the mode (which is `ispell` by default).
@@ -138,7 +137,7 @@ impl SpellLauncher {
         self.lang = Some(lang.into());
         self
     }
-    
+
     /// Launch `ispell` (or `aspell` or `hunspell`) and return a `SpellChecker`
     pub fn launch(&self) -> Result<SpellChecker> {
         let command_name: &str = if let Some(ref command) = self.command {
@@ -151,15 +150,16 @@ impl SpellLauncher {
             }
         };
         let mut command = Command::new(command_name);
-        command.arg("-a")
+        command
+            .arg("-a")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped());
         if let Some(ref lang) = self.lang {
-            command.arg("-d")
-                .arg(lang);
+            command.arg("-d").arg(lang);
         }
         // Try to set encoding to utf-8
-        if self.command.is_none() { // only do this if it isn't a custom command
+        if self.command.is_none() {
+            // only do this if it isn't a custom command
             match self.mode {
                 Mode::Hunspell => command.args(["-i", "utf-8"]),
                 Mode::Aspell => command.arg("--encoding=utf-8"),
@@ -171,7 +171,9 @@ impl SpellLauncher {
 
         match res {
             Ok(child) => SpellChecker::new(child, self.timeout),
-            Err(err) => Err(Error::process(format!("could not successfully spawn process '{command_name}': {err}")))
+            Err(err) => Err(Error::process(format!(
+                "could not successfully spawn process '{command_name}': {err}"
+            ))),
         }
     }
 }

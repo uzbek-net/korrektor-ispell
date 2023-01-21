@@ -2,7 +2,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with
 // this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-use serde::{Serialize, Deserialize};
+use serde::{Deserialize, Serialize};
 
 /// An ispell error, corresponding to a word that isn't in the dictionary.
 #[derive(Serialize, Deserialize, Debug, PartialEq)]
@@ -27,9 +27,9 @@ pub enum IspellResult {
     ///
     /// Corresponds to '*'
     Ok,
-    
+
     /// The word wasn't found, but a root word was found.
-    /// 
+    ///
     /// Corresponds to '+'
     Root(String),
 

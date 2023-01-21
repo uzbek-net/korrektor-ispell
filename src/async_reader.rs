@@ -2,12 +2,11 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with
 // this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+use std::io::{BufRead, BufReader};
 use std::process::ChildStdout;
-use std::io::{BufReader, BufRead};
 use std::sync::mpsc::Sender;
 
 use crate::error::Result;
-
 
 /// An asynchronous reader, that reads from a spawned command stdout
 /// and sends it to a channel
@@ -48,4 +47,3 @@ impl AsyncReader {
         Ok(output)
     }
 }
-

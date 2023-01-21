@@ -3,7 +3,7 @@
 // this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 extern crate ispell;
-use ispell::{SpellLauncher, IspellError};
+use ispell::{IspellError, SpellLauncher};
 
 fn display(errors: &[IspellError]) {
     if errors.is_empty() {
@@ -16,7 +16,7 @@ fn display(errors: &[IspellError]) {
             }
             println!("");
         }
-    }    
+    }
 }
 
 fn main() {
@@ -32,7 +32,7 @@ fn main() {
             display(&res);
             let res = checker.check("Another test wiht a mistake").unwrap();
             display(&res);
-        },
-        Err(err) => println!("Error: {}", err)
+        }
+        Err(err) => println!("Error: {}", err),
     }
 }

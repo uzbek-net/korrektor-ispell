@@ -1,6 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public
 // License, v. 2.0. If a copy of the MPL was not distributed with
-// this file, You can obtain one at https://mozilla.org/MPL/2.0/.  
+// this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 //! This library provides an interface for easily calling the `ispell`, `aspell`
 //! or `hunspell` command from Rust programs.
@@ -115,7 +115,7 @@
 //! ```
 //!
 //! `hunspell` uses unicode language codes:
-//! 
+//!
 //! ```
 //! # use ispell::SpellLauncher;
 //! let result = SpellLauncher::new()
@@ -137,17 +137,17 @@
 //!
 //! `rust-ispell` requires the `1.12.0` (or a more recent) version of the
 //! `rustc` compiler, since it uses the `std::sync::mpcs::Receiver::recv_timeout`
-//! that was only stabilized in this version. 
+//! that was only stabilized in this version.
 
-mod spell_checker;
-mod spell_launcher;
+mod async_reader;
 mod error;
 mod ispell_result;
-mod async_reader;
+mod spell_checker;
+mod spell_launcher;
 
-pub use ispell_result::IspellResult;
-pub use ispell_result::IspellError;
-pub use spell_checker::SpellChecker;
-pub use spell_launcher::SpellLauncher;
 pub use error::Error;
 pub use error::Result;
+pub use ispell_result::IspellError;
+pub use ispell_result::IspellResult;
+pub use spell_checker::SpellChecker;
+pub use spell_launcher::SpellLauncher;
