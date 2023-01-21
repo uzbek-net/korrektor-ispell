@@ -18,12 +18,16 @@ jobs:
       - name: Install other dictionaries
         run: |
           # Installing french dictionary
-          sudo wget -P /usr/share/hunspell/ -O fr_FR.dic https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/fr/index.dic
-          sudo wget -P /usr/share/hunspell/ -O fr_FR.aff https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/fr/index.aff 
+          sudo wget -O fr_FR.dic https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/fr/index.dic
+          sudo wget -O fr_FR.aff https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/fr/index.aff
+          sudo mv fr_FR.dic /usr/share/hunspell/
+          sudo mv fr_FR.aff /usr/share/hunspell/
           
           # Installing Bri'ish dictionary
-          sudo wget -P /usr/share/hunspell/ -O en_GB.dic https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/en-GB/index.dic
-          sudo wget -P /usr/share/hunspell/ -O en_GB.aff https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/en-GB/index.aff
+          sudo wget -O en_GB.dic https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/en-GB/index.dic
+          sudo wget -O en_GB.aff https://raw.githubusercontent.com/wooorm/dictionaries/main/dictionaries/en-GB/index.aff
+          sudo mv en_GB.dic /usr/share/hunspell/
+          sudo mv en_GB.aff /usr/share/hunspell/
 
       - name: List all datasets
         run: ls -la /usr/share/hunspell
