@@ -96,8 +96,8 @@
 //! let mut checker = SpellLauncher::new()
 //!                   .launch()
 //!                   .unwrap();
-//! checker.add_word("foobar"); // Add a word only to this session
-//! checker.add_word_to_dictionary("rustacean"); // Add a word and saves it
+//! checker.add_word("foobar").expect("Error: couldn't add a word to list"); // Add a word only to this session
+//! checker.add_word_to_dictionary("rustacean").expect("Error: couldn't add a word to dictionary"); // Add a word and saves it
 //! let errors = checker.check("foobar rustacean").unwrap();
 //! assert!(errors.is_empty());
 //! ```

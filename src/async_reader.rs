@@ -6,7 +6,7 @@ use std::process::ChildStdout;
 use std::io::{BufReader, BufRead};
 use std::sync::mpsc::Sender;
 
-use error::Result;
+use crate::error::Result;
 
 
 /// An asynchronous reader, that reads from a spawned command stdout
@@ -21,7 +21,7 @@ impl AsyncReader {
     pub fn new(stdout: ChildStdout, sender: Sender<Result<String>>) -> AsyncReader {
         AsyncReader {
             stdout: BufReader::new(stdout),
-            sender: sender,
+            sender,
         }
     }
 
@@ -41,7 +41,7 @@ impl AsyncReader {
         let mut output = String::new();
         loop {
             self.stdout.read_line(&mut output)?;
-            if output.ends_with("\n\n") || output == "\n" || output.starts_with("@") {
+            if output.ends_with("\n\n") || output == "\n" || output.starts_with('@') {
                 break;
             }
         }

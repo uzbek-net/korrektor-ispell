@@ -2,15 +2,17 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with
 // this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+#![allow(clippy::needless_doctest_main)]
+
 use std::process::{Child, ChildStdin};
 use std::io::Write;
 use std::time::Duration;
 use std::thread;
 use std::sync::mpsc::{channel, Receiver, TryRecvError};
 
-use error::{Result, Error};
-use ispell_result::{IspellResult, IspellError};
-use async_reader::AsyncReader;
+use crate::error::{Result, Error};
+use crate::ispell_result::{IspellResult, IspellError};
+use crate::async_reader::AsyncReader;
 
 /// Spell Checker
 ///
@@ -56,9 +58,9 @@ impl SpellChecker {
         
         let mut checker = SpellChecker {
             ispell: process,
-            stdin: stdin,
+            stdin,
             timeout: Duration::from_millis(timeout),
-            receiver: receiver,
+            receiver,
             _child: child,
         };
 
@@ -67,7 +69,7 @@ impl SpellChecker {
         let s = checker.read_str()?;
         match s.chars().next() {
             Some('@') => Ok(checker),
-            _ => Err(Error::protocol(format!("First line of ispell output doesn't start with '@', aborting")))
+            _ => Err(Error::protocol("First line of ispell output doesn't start with '@', aborting".to_string()))
         }
     }
 
@@ -75,7 +77,7 @@ impl SpellChecker {
     fn read_str(&mut self) -> Result<String> {
         match self.receiver.recv_timeout(self.timeout) {
             Ok(result) => result,
-            Err(_) => return Err(Error::process("timeout error: spawned process didn't respond in time, aborting")),
+            Err(_) => Err(Error::process("timeout error: spawned process didn't respond in time, aborting")),
         }
     }
 
@@ -159,8 +161,7 @@ impl SpellChecker {
     /// ```
     pub fn add_word_to_dictionary(&mut self, word: &str) -> Result<()> {
         if word.contains(|c:char| c.is_whitespace()) {
-            return Err(Error::invalid_word(format!("word '{}' contains space(s)",
-                                                   word)));
+            return Err(Error::invalid_word(format!("word '{word}' contains space(s)")));
         }
         self.stdin.write_all(b"*")?;
         self.stdin.write_all(word.as_bytes())?;
@@ -200,8 +201,7 @@ impl SpellChecker {
     /// ```
     pub fn add_word(&mut self, word: &str) -> Result<()> {
         if word.contains(|c:char| c.is_whitespace()) {
-            return Err(Error::invalid_word(format!("word '{}' contains space(s)",
-                                                   word)));
+            return Err(Error::invalid_word(format!("word '{word}' contains space(s)")));
         }
         self.stdin.write_all(b"@")?;
         self.stdin.write_all(word.as_bytes())?;
@@ -256,7 +256,7 @@ impl SpellChecker {
                     '+' => {
                         let words:Vec<_> = line.split_whitespace().collect();
                         if words.len() != 2 {
-                            return Err(Error::protocol(format!("'root' line ill-formatted: {}", line)));
+                            return Err(Error::protocol(format!("'root' line ill-formatted: {line}")));
                         }
                         output.push(IspellResult::Root(words[1].to_owned()));
                     },
@@ -267,10 +267,10 @@ impl SpellChecker {
                     '&' | '?' => {
                         let parts: Vec<_> = line.split(':').collect();
                         if parts.len() != 2 {
-                            return Err(Error::protocol(format!("unexpected output from ispell: {}", line)));
+                            return Err(Error::protocol(format!("unexpected output from ispell: {line}")));
                         }
                         let mut error = get_ispell_error(parts[0], 4)?;
-                        let suggestions: Vec<_> = parts[1].split(",")
+                        let suggestions: Vec<_> = parts[1].split(',')
                             .map(|s| s.trim().to_owned())
                             .collect();
                         error.suggestions = suggestions;
@@ -280,7 +280,7 @@ impl SpellChecker {
                             output.push(IspellResult::Guess(error));
                         }
                     },
-                    _ => return Err(Error::protocol(format!("unexpected output: {}", line))),
+                    _ => return Err(Error::protocol(format!("unexpected output: {line}"))),
                 }
             }
         }
@@ -302,13 +302,13 @@ impl Drop for SpellChecker {
 fn get_ispell_error(input: &str, n: usize) -> Result<IspellError> {
     let words: Vec<_> = input.split_whitespace().collect();
     if words.len() != n {
-        return Err(Error::protocol(format!("unexpected result: {}", input)));
+        return Err(Error::protocol(format!("unexpected result: {input}")));
     }
     let misspelled = words[1].to_owned();
     let position:usize = words[n - 1].parse()
         .map_err(|_| Error::protocol(format!("could not parse '{}' as an int", words[2])))?;
     Ok(IspellError {
-        misspelled: misspelled,
+        misspelled,
         position: position - 1, // remove the '^' character we add for escaping
         suggestions: vec!(),
         })
@@ -317,7 +317,7 @@ fn get_ispell_error(input: &str, n: usize) -> Result<IspellError> {
 
 #[test]
 fn add_word() {
-    use spell_launcher::SpellLauncher;
+    use crate::spell_launcher::SpellLauncher;
 
     let mut checker = SpellLauncher::new()
         .launch()

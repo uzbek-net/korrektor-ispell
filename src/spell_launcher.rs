@@ -5,8 +5,8 @@
 use std::process::Command;
 use std::process::Stdio;
 
-use spell_checker::SpellChecker;
-use error::{Result, Error};
+use crate::spell_checker::SpellChecker;
+use crate::error::{Result, Error};
 
 /// Spell Launcher wizard (ah, ah). A builder for `SpellChecker`.
 ///
@@ -47,6 +47,12 @@ enum Mode {
     Ispell,
     Aspell,
     Hunspell,
+}
+
+impl Default for SpellLauncher {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl SpellLauncher {
@@ -155,7 +161,7 @@ impl SpellLauncher {
         // Try to set encoding to utf-8
         if self.command.is_none() { // only do this if it isn't a custom command
             match self.mode {
-                Mode::Hunspell => command.args(&["-i", "utf-8"]),
+                Mode::Hunspell => command.args(["-i", "utf-8"]),
                 Mode::Aspell => command.arg("--encoding=utf-8"),
                 Mode::Ispell => command.arg("-Tutf8"),
             };
@@ -165,7 +171,7 @@ impl SpellLauncher {
 
         match res {
             Ok(child) => SpellChecker::new(child, self.timeout),
-            Err(err) => Err(Error::process(format!("could not successfully spawn process '{}': {}", command_name, err)))
+            Err(err) => Err(Error::process(format!("could not successfully spawn process '{command_name}': {err}")))
         }
     }
 }

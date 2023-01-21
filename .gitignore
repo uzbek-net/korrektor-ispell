@@ -1,5 +1,9 @@
+# rust files
 target
 Cargo.lock
 *~
 \#*
 .*
+
+# gitHub workdflows
+!.github

@@ -2,9 +2,10 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with
 // this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+use serde::{Serialize, Deserialize};
 
-/// An ispell error, corresponding to a word that isn't in the dictonary.
-#[derive(Debug, PartialEq)]
+/// An ispell error, corresponding to a word that isn't in the dictionary.
+#[derive(Serialize, Deserialize, Debug, PartialEq)]
 pub struct IspellError {
     /// The misspelled word
     pub misspelled: String,
@@ -20,7 +21,7 @@ pub struct IspellError {
 /// A result from ispell, corresponding to a line that is sent back for each word.
 ///
 /// See the manpage `ispell(1)` for more informations about the meaning of each variant.
-#[derive(Debug, PartialEq)]
+#[derive(Serialize, Deserialize, Debug, PartialEq)]
 pub enum IspellResult {
     /// The word was found in the dictionnary.
     ///
@@ -47,7 +48,7 @@ pub enum IspellResult {
     /// Corresponds to '?'
     Guess(IspellError),
 
-    /// The word wasn't found in the dictionnary and there are no suggestions
+    /// The word wasn't found in the dictionary and there are no suggestions
     ///
     /// Corresponds to '#'
     None(IspellError),

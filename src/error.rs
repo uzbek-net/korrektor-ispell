@@ -93,12 +93,12 @@ impl fmt::Display for Error {
 
 impl From<FromUtf8Error> for Error {
     fn from(err: FromUtf8Error) -> Error {
-        Error::utf8(format!("error decoding ispell output to utf8: {}", err))
+        Error::utf8(format!("error decoding ispell output to utf8: {err}"))
     }
 }
 
 impl From<io::Error> for Error {
     fn from(err: io::Error) -> Error {
-        Error::process(format!("error while reading/writing to ispell: {}", err))
+        Error::process(format!("error while reading/writing to ispell: {err}"))
     }
 }
