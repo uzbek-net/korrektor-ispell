@@ -49,12 +49,6 @@ enum Mode {
     Hunspell,
 }
 
-impl Default for SpellLauncher {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
 impl SpellLauncher {
     /// Creates a new spell checker with default options
     pub fn new() -> SpellLauncher {
@@ -175,5 +169,11 @@ impl SpellLauncher {
                 "could not successfully spawn process '{command_name}': {err}"
             ))),
         }
+    }
+}
+
+impl Default for SpellLauncher {
+    fn default() -> Self {
+        Self::new()
     }
 }
