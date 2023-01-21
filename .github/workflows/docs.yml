@@ -1,0 +1,37 @@
+name: Docs
+
+on:
+  push:
+    branches:
+      -  main
+
+jobs:
+  rustdoc:
+    name: Rustdoc
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          profile: minimal
+
+      - name: Create rustdoc
+        run: cargo doc --all --no-deps --all-features
+
+      - name: Create CNAME
+        run: |
+          echo 'rust-ispell.floss.uz' > target/doc/CNAME
+      - name: Deploy
+        uses: JamesIves/github-pages-deploy-action@4.1.8
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: gh-pages
+          folder: target/doc
+          clean: true
+          git-config-email: yuri@katsuki.moe
+          repository-name: uzinfocom-org/rust-ispell
+          commit-message: "Updating the documentation"
+          single-commit: true
