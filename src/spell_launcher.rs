@@ -105,7 +105,12 @@ impl SpellLauncher {
     /// use the `aspell` or `hunspell` methods, since this also allow the the library to know which actual program
     /// is runned and to set encoding options accordingly.
     pub fn command<S: Into<String>>(&mut self, command: S) -> &mut SpellLauncher {
-        self.command = Some(command.into());
+        self.command = match self.mode {
+            Mode::Ispell => Some("ispell".parse().unwrap()),
+            Mode::Aspell => Some("aspell".parse().unwrap()),
+            Mode::Hunspell => Some("hunspell".parse().unwrap()),
+            _ => Some(command.into()),
+        };
         self
     }
 
@@ -134,15 +139,13 @@ impl SpellLauncher {
 
     /// Launch `ispell` (or `aspell` or `hunspell`) and return a `SpellChecker`
     pub fn launch(&self) -> Result<SpellChecker> {
-        let command_name: &str = if let Some(ref command) = self.command {
-            command
-        } else {
+        let mut command = Command::new(self.command.unwrap_or_else(|| {
             match self.mode {
-                Mode::Ispell => "ispell",
-                Mode::Aspell => "aspell",
-                Mode::Hunspell => "hunspell",
+                Mode::Ispell => "ispell".to_string(),
+                Mode::Aspell => "aspell".to_string(),
+                Mode::Hunspell => "hunspell".to_string(),
             }
-        };
+        }));
         let mut command = Command::new(command_name);
         command
             .arg("-a")

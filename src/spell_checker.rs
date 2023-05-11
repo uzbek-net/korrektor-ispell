@@ -305,6 +305,7 @@ impl Drop for SpellChecker {
     fn drop(&mut self) {
         // We could do this more nicely
         self.ispell.kill().unwrap();
+        self.ispell.wait().unwrap();
     }
 }
 
