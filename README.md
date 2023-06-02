@@ -1,4 +1,4 @@
-rust-ispell 
+rust-ispell
 ===========
 
 ### ⚠️ Attention, the project is discontinued!
@@ -6,7 +6,7 @@ rust-ispell
 > Using this library on your server will result in high CPU usage.
 > SpellLauncher uses std::process::Command to run hunspell.
 > However, every time you run hunspell,
-> it creates a PID process and sending simultaneous requests to hunspell will spam 
+> it creates a PID process and sending simultaneous requests to hunspell will spam
 > processes which will result in high CPU usage.
 
 <details>
@@ -24,6 +24,7 @@ rust-ispell
 
 </details>
 
+---
 
 This library allows to easily use `ispell` or `aspell` from Rust.
 
@@ -82,17 +83,17 @@ Requirements
 ------------
 
 `rust-ispell` 0.3 requires the `1.12.0` (or a more recent) version of
-the 
+the
 `rustc` compiler, since it uses the `std::sync::mpcs::Receiver::recv_timeout`
-that was only stabilized in this version. 
+that was only stabilized in this version.
 
 ChangeLog
 ---------
 
 See [ChangeLog.md](ChangeLog.md).
 
-License 
+License
 -------
 
 `rust-ispell` is free software, published under the
-[Mozilla Public License, version 2.0](https://www.mozilla.org/en-US/MPL/2.0/). 
+[Mozilla Public License, version 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
