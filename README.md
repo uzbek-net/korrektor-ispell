@@ -1,13 +1,29 @@
 rust-ispell 
 ===========
 
-### Attention, project is discontinued!
+### ⚠️ Attention, the project is discontinued!
 
 > Using this library on your server will result in high CPU usage.
 > SpellLauncher uses std::process::Command to run hunspell.
 > However, every time you run hunspell,
 > it creates a PID process and sending simultaneous requests to hunspell will spam 
-> processes which will result to high CPU usage.
+> processes which will result in high CPU usage.
+
+<details>
+  <summary>Screenshots from the experiment</summary>
+
+  <br />
+
+  <a href="#">
+    <img align="center" alt="" src="./assets/Screenshot%202023-06-02%20at%2005.24.37.png" />
+  </a>
+
+  <a href="#">
+    <img align="center" alt="" src="./assets/Screenshot%202023-06-02%20at%2005.25.53.png" />
+  </a>
+
+</details>
+
 
 This library allows to easily use `ispell` or `aspell` from Rust.
 
@@ -34,7 +50,7 @@ fn main() {
         .dictionary("en_GB")
         .launch()
         .unwrap();
-    let errors = checker.check("A simpel test to see if it detetcs typing errors").unwrap();
+    let errors = checker.check("A simple test to see if it detects typing errors").unwrap();
     for e in errors {
         println!("'{}' (pos: {}) is misspelled!", &e.misspelled, e.position);
         if !e.suggestions.is_empty() {
@@ -59,7 +75,7 @@ Documentation
 -------------
 
 For more information about using this library, see the
-[API documentation on Github.io](https://lise-henry.github.io/rust-ispell/ispell/)
+[API documentation on GitHub.io](https://lise-henry.github.io/rust-ispell/ispell/)
 or on [docs.rs](https://docs.rs/releases/search?query=ispell).
 
 Requirements
