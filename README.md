@@ -1,6 +1,14 @@
 rust-ispell 
 ===========
 
+### Attention, project is discontinued!
+
+> Using this library on your server will result in high CPU usage.
+> SpellLauncher uses std::process::Command to run hunspell.
+> However, every time you run hunspell,
+> it creates a PID process and sending simultaneous requests to hunspell will spam 
+> processes which will result to high CPU usage.
+
 This library allows to easily use `ispell` or `aspell` from Rust.
 
 Usage
